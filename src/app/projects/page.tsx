@@ -12,11 +12,11 @@ const PROJECTS = [
   {
     id: 1,
     name: "Sales Cloud",
-    description: `AI-Docker-file-optimizer helps optimize Dockerfiles for smaller, more efficient images. 
-            Simply paste your Dockerfile, and the app analyzes it for best practices and size 
-            optimization tips. It then provides a refactored, optimized version of the Dockerfile. 
-            Deployed on Vercel, it ensures fast and easy access to Dockerfile optimization..`,
-    link: "https://ai-docker-file-optimizer.netlify.app/",
+    description: `Salesforce Sales Cloud is the leading CRM that aids companies grow revenue and manage leads.
+            Simply track your pipeline, and the app analyzes it for deep sales performance.
+            It then enables automated tasks, helping you close more deals faster than before.
+            Deployed in the cloud, it ensures fast and easy access to sales optimization.`,
+    link: "https://www.salesforce.com/",
     images: [
       "/assets/projects-screenshots/aidockerfileoptimizer/1.png",
       "/assets/projects-screenshots/aidockerfileoptimizer/2.png",
@@ -26,13 +26,11 @@ const PROJECTS = [
   {
     id: 2,
     name: "Service Cloud", //financeme
-    description: `This project demonstrates the deployment of a DevOps pipeline for a global banking and
-            financial services provider, FinanceMe. The company transitioned from a monolithic 
-            architecture to a microservice-based architecture to handle increased traffic and 
-            scaling challenges. The project involves automating infrastructure provisioning, build 
-            and deployment processes, and continuous monitoring using modern DevOps tools and 
-            AWS services.?`,
-    link: "https://github.com/Abhiz2411/FinanceMe-Devops-Project-01",
+    description: `Salesforce Service Cloud brinda soporte personalizado para cerrar casos en todo canal.   
+            Use la consola para traquear tickets y analizar la productividad de sus agentes. 
+            Habilite herramientas automaticas para resolver problemas mucho mas rapidamente. 
+            En la nube, garantiza un acceso facil y rapido para optimizar su servicio b2b.`,
+    link: "https://www.salesforce.com",
     images: [
       "/assets/projects-screenshots/financeme/1.png",
       "/assets/projects-screenshots/financeme/2.png",
@@ -49,9 +47,11 @@ const PROJECTS = [
   {
     id: 3,
     name: "Marketing Cloud", //portfolio
-    description: `Welcome to my digital playground, where creativity meets code in the
-            dopest way possible.`,
-    link: "https://www.abhijitzende.com/",
+    description: `Salesforce Marketing Cloud delivers journeys for more efficient customer engagement.    
+            Simply link your data, and the app analyzes it for best practices and reach and 
+            automation tips. It then provides a personalized, optimized version of marketing. 
+            Deployed in cloud, it ensures fast and easy access to marketing optimization.`,
+    link: "https://www.salesforce.com",
     images: [
       "/assets/projects-screenshots/myportfolio/marketing.png",
       "/assets/projects-screenshots/myportfolio/navbar.png",
@@ -62,12 +62,11 @@ const PROJECTS = [
   {
     id: 4,
     name: "Experience Cloud", //Smart Parking Assistant
-    description: `Transform parking with the Smart Parking Assistant, an IoT marvel powered by Arduino 
-            and IR sensors to detect and recommend the best spots in real-time. Enjoy a sleek GUI 
-            that visualizes availability and an intelligent system for quick, optimal decisions. 
-            Built to adapt with customizable hardware and Python-powered software for seamless 
-            integration. Say goodbye to parking woes and hello to smarter space utilization!`,
-    link: "https://github.com/Abhiz2411/smart-parking-assistant",
+    description: `Salesforce Experience Cloud lets you build sites and portals to connect with your customers. 
+            Simply choose a template, and the app customizes the experience for your partners. 
+            It then offers dynamic content, helping you build better communities than before. 
+            In the cloud, it ensures fast and easy access to digital experience management.`,
+    link: "https://www.salesforce.com",
     images: [
       "/assets/projects-screenshots/smartparkingassitant/01.jpeg",
       "/assets/projects-screenshots/smartparkingassitant/03.jpeg",
