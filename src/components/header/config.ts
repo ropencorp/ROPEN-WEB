@@ -32,14 +32,20 @@ const links: Link[] = [
   //   thumbnail: '/assets/nav-link-previews/testimonials.png'
   // },
   {
-    title: 'Blogs',
-    href: '/blogs',
+    title: 'Blog',
+    href: '/blog',
     thumbnail: '/assets/nav-link-previews/blog.png',
   },
   {
     title: 'Contact',
     href: '/#contact',
     thumbnail: '/assets/nav-link-previews/contact.png'
+  },
+  {
+    title: 'Historia',
+    href: 'https://nahuretes.github.io/CV/',
+    thumbnail: '/assets/nav-link-previews/about.png',
+    target: '_blank'
   }
 ];
 

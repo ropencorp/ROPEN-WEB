@@ -63,6 +63,7 @@ export default function Body({
             key={`l_${index}`}
             href={href}
             target={target}
+            rel={target === "_blank" ? "noopener noreferrer" : undefined}
             className="cursor-can-hover rounded-lg"
           >
             <motion.p
