@@ -2,7 +2,7 @@ import { Link } from "@/types";
 
 const links: Link[] = [
   {
-    title: 'Home',
+    title: 'Inicio',
     href: '/',
     thumbnail: '/assets/nav-link-previews/landing.png'
   },
@@ -32,7 +32,7 @@ const links: Link[] = [
     thumbnail: '/assets/nav-link-previews/blog.png',
   },
   {
-    title: 'Contact',
+    title: 'Contacto',
     href: '/#contact',
     thumbnail: '/assets/nav-link-previews/contact.png'
   },
