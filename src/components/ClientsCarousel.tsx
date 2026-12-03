@@ -4,21 +4,11 @@ import { useReducedMotion } from "framer-motion";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import { cn } from "@/lib/utils";
-import { clientLogos, type ClientLogo } from "@/data/clients";
+import { clientLogos } from "@/data/clients";
+import { logoHoverCard, logoRestFilter } from "@/components/clients/logo-classes";
 
 import "swiper/css";
 import "swiper/css/autoplay";
-
-// Reposo: silueta blanca o gris al 60 %. Hover: color original sobre su tarjeta.
-const restFilter: Record<ClientLogo["treatment"], string> = {
-  mono: "brightness-0 invert group-hover:brightness-100 group-hover:invert-0",
-  gray: "grayscale group-hover:grayscale-0",
-};
-
-const hoverCard: Record<ClientLogo["hoverCard"], string> = {
-  light: "hover:bg-[#eef3f9]/90",
-  dark: "hover:bg-navy/70",
-};
 
 /** Franja compacta de clientes debajo del hero. */
 const ClientsCarousel = () => {
@@ -59,7 +49,7 @@ const ClientsCarousel = () => {
             <div
               className={cn(
                 "group flex h-20 w-full items-center justify-center overflow-hidden rounded-xl p-4 transition-colors duration-300",
-                hoverCard[logo.hoverCard]
+                logoHoverCard[logo.hoverCard]
               )}
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- sitio exportado estático, imágenes sin optimizar */}
@@ -71,7 +61,7 @@ const ClientsCarousel = () => {
                 draggable={false}
                 className={cn(
                   "h-full w-full object-contain opacity-[var(--rest-opacity)] transition duration-300 group-hover:opacity-100",
-                  restFilter[logo.treatment]
+                  logoRestFilter[logo.treatment]
                 )}
                 style={{
                   transform: logo.scale ? `scale(${logo.scale})` : undefined,

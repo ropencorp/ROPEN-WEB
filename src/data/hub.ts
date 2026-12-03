@@ -8,17 +8,9 @@
  * - "stack": aprieta esa tecla del teclado 3D (Fase 6).
  */
 
-export type CloudId =
-  | "sales-cloud"
-  | "service-cloud"
-  | "marketing-cloud"
-  | "data-cloud"
-  | "agentforce"
-  | "experience-cloud"
-  | "commerce-cloud"
-  | "mulesoft"
-  | "tableau"
-  | "slack";
+import type { CloudId } from "./clouds";
+
+export type { CloudId };
 
 export type HubTarget =
   | { type: "cloud"; cloud: CloudId }

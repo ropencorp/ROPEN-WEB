@@ -89,3 +89,24 @@ html[data-boot="skip"] .rc-boot {
     transform: none;
   }
 }
+
+/* CloudDialog: entrada de la ventana, del fondo y de los clientes */
+@keyframes rc-pop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+}
+
+@keyframes rc-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
