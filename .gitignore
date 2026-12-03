@@ -46,3 +46,6 @@ Resend API key.txt
 .env
 
 updated-readme.md
+
+# Salesforce CLI (estado local, contiene IDs de org)
+.sf/
