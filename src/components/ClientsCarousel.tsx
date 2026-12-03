@@ -1,128 +1,83 @@
 "use client";
 
-import React from "react";
+import { useReducedMotion } from "framer-motion";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
+import { cn } from "@/lib/utils";
+import { clientLogos, type ClientLogo } from "@/data/clients";
 
-// Importa los estilos de Swiper
 import "swiper/css";
 import "swiper/css/autoplay";
 
-// Lista de logos de clientes (puedes mover esto a tu archivo de datos si prefieres)
-// scale: compensa el padding transparente propio del archivo (medido con un análisis de píxeles)
-// dark: logos claros/blancos que se lavan sobre tarjeta clara (bioendesa, Guanacos) — usan
-// fondo oscuro como mejor tratamiento posible hasta tener una versión del archivo con más contraste.
-const clientLogos = [
-  {
-    src: "/assets/clientes/otrologo.png", // Reemplaza con tus archivos de logo
-    alt: "Logo Cliente 1",
-  },
-  {
-    src: "/assets/clientes/pngegg.png",
-    alt: "Logo Cliente 2",
-  },
-  {
-    src: "/assets/clientes/alleata.png",
-    alt: "Logo Cliente 3",
-    scale: 1.45,
-  },
-  {
-    src: "/assets/clientes/moretti.png",
-    alt: "Logo Cliente 4",
-  },
-  {
-    src: "/assets/clientes/sirexbios.png",
-    alt: "Logo Cliente 5",
-  },
-  {
-    src: "/assets/clientes/quintino.png",
-    alt: "Logo Cliente 6",
-  },
-  {
-    src: "/assets/clientes/camiomendo.png",
-    alt: "Logo Cliente 7",
-  },
-  {
-    src: "/assets/clientes/bioendesa.png",
-    alt: "Logo Cliente 8",
-    dark: true,
-  },
-  {
-    src: "/assets/clientes/mandiocalogo.png",
-    alt: "Logo Cliente 9",
-  },
-  {
-    src: "/assets/clientes/oriunda.png",
-    alt: "Logo Cliente 10",
-  },
-  {
-    src: "/assets/clientes/Solutec.png",
-    alt: "Logo Cliente 11",
-  },
-  {
-    src: "/assets/clientes/porcelanosa.png",
-    alt: "Logo Cliente 12",
-  },
-  {
-    src: "/assets/clientes/APOLO-SIN-FONDO-PARA-FONDO-CLARO (1).png",
-    alt: "Logo Cliente 13",
-    scale: 1.35,
-  },
-  {
-    src: "/assets/clientes/Guanacos.svg",
-    alt: "Logo Cliente 14",
-    dark: true,
-  },
-  // Añade más logos según necesites
-];
+// Reposo: silueta blanca o gris al 60 %. Hover: color original sobre su tarjeta.
+const restFilter: Record<ClientLogo["treatment"], string> = {
+  mono: "brightness-0 invert group-hover:brightness-100 group-hover:invert-0",
+  gray: "grayscale group-hover:grayscale-0",
+};
 
+const hoverCard: Record<ClientLogo["hoverCard"], string> = {
+  light: "hover:bg-[#eef3f9]/90",
+  dark: "hover:bg-navy/70",
+};
+
+/** Franja compacta de clientes debajo del hero. */
 const ClientsCarousel = () => {
+  const reduced = useReducedMotion();
+
   return (
-    <section className="py-16 sm:py-24 bg-transparent">
-      <h2 className="text-2xl font-bold text-center text-foreground mb-12">
+    <section
+      id="clientes"
+      aria-label="Clientes"
+      className="border-b border-border/60 pb-8 pt-7"
+    >
+      <p className="mx-auto max-w-[1240px] px-[max(5vw,16px)] text-[15px] text-muted-foreground">
         Empresas que confían en nosotros
-      </h2>
+      </p>
       <Swiper
         modules={[Autoplay]}
-        grabCursor={true}
-        allowTouchMove={true}
+        grabCursor
+        allowTouchMove
         speed={1200}
-        spaceBetween={50}
+        spaceBetween={24}
         slidesPerView={2}
-        loop={true}
-        autoplay={{
-          delay: 3500,
-          disableOnInteraction: false,
-          pauseOnMouseEnter: true,
-        }}
+        loop
+        // Sin desplazamiento automático si se pide menos movimiento; el arrastre sigue.
+        autoplay={
+          reduced
+            ? false
+            : { delay: 3500, disableOnInteraction: false, pauseOnMouseEnter: true }
+        }
         breakpoints={{
-          640: {
-            slidesPerView: 3,
-            spaceBetween: 40,
-          },
-          768: {
-            slidesPerView: 4,
-            spaceBetween: 50,
-          },
-          1024: {
-            slidesPerView: 5,
-            spaceBetween: 60,
-          },
+          640: { slidesPerView: 3, spaceBetween: 28 },
+          768: { slidesPerView: 4, spaceBetween: 32 },
+          1024: { slidesPerView: 5, spaceBetween: 40 },
         }}
-        className="w-full px-4"
+        className="mt-3.5 w-full px-4 [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]"
       >
-        {clientLogos.map((logo, index) => (
-          <SwiperSlide key={index} className="flex items-center justify-center">
+        {clientLogos.map((logo) => (
+          <SwiperSlide key={logo.name} className="flex items-center justify-center">
             <div
-              className={`flex h-24 w-full items-center justify-center overflow-hidden rounded-xl p-5 ${
-                logo.dark ? "bg-neutral-800" : "bg-neutral-200"
-              }`}
+              className={cn(
+                "group flex h-20 w-full items-center justify-center overflow-hidden rounded-xl p-4 transition-colors duration-300",
+                hoverCard[logo.hoverCard]
+              )}
             >
+              {/* eslint-disable-next-line @next/next/no-img-element -- sitio exportado estático, imágenes sin optimizar */}
               <img
                 src={logo.src}
-                alt={logo.alt}
-                className="h-full w-full object-contain"
-                style={logo.scale ? { transform: `scale(${logo.scale})` } : undefined}
+                alt={logo.name}
+                title={logo.name}
+                loading="lazy"
+                draggable={false}
+                className={cn(
+                  "h-full w-full object-contain opacity-[var(--rest-opacity)] transition duration-300 group-hover:opacity-100",
+                  restFilter[logo.treatment]
+                )}
+                style={{
+                  transform: logo.scale ? `scale(${logo.scale})` : undefined,
+                  // Variable para la opacidad en reposo; el hover la lleva a 1.
+                  ["--rest-opacity" as string]: logo.restOpacity ?? 0.6,
+                }}
               />
             </div>
           </SwiperSlide>

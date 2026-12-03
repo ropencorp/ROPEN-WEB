@@ -13,9 +13,9 @@ function MainPage() {
       <SmoothScroll>
         <main>
           <HeroSection />
+          <ClientsCarousel />
           <ProjectsSection />
           <ContactSection />
-          <ClientsCarousel />
         </main>
       </SmoothScroll>
     </>
