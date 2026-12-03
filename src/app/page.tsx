@@ -7,6 +7,7 @@ import HeroSection from "@/components/sections/hero";
 import ClientsCarousel from "@/components/ClientsCarousel";
 import SolutionsSection from "@/components/sections/solutions";
 import CasesSection from "@/components/sections/cases";
+import StackSection from "@/components/sections/stack";
 
 function MainPage() {
   return (
@@ -17,6 +18,7 @@ function MainPage() {
           <ClientsCarousel />
           <SolutionsSection />
           <CasesSection />
+          <StackSection />
           <ContactSection />
         </main>
       </SmoothScroll>

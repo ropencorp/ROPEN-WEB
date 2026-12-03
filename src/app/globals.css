@@ -110,3 +110,130 @@ html[data-boot="skip"] .rc-boot {
     transform: translateY(10px);
   }
 }
+
+/* Teclado CSS del stack (respaldo sin WebGL), portado del prototipo */
+.rc-pad {
+  background: linear-gradient(145deg, #26282e, #141518);
+  transform: rotateX(52deg) rotateZ(-32deg);
+  transform-style: preserve-3d;
+  box-shadow:
+    inset 0 2px 0 #3a3d44,
+    inset 0 -3px 0 #0c0d10,
+    0 1px 0 #17181c,
+    0 3px 0 #141519,
+    0 6px 0 #111215,
+    0 9px 0 #0e0f12,
+    0 12px 0 #0b0c0e,
+    0 14px 0 #090a0c,
+    20px 50px 60px rgba(0, 0, 0, 0.6);
+  animation: rc-float 6s ease-in-out infinite;
+}
+
+@keyframes rc-float {
+  50% {
+    transform: rotateX(52deg) rotateZ(-32deg) translateZ(18px);
+  }
+}
+
+.rc-cap {
+  --d: color-mix(in srgb, var(--c) 58%, #000);
+  --dd: color-mix(in srgb, var(--c) 40%, #000);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0 0 6px;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  isolation: isolate;
+  color: #fff;
+  font: 700 11px var(--font-space-grotesk), sans-serif;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 85%, #fff) 0%, var(--c) 30%, var(--d) 100%);
+  box-shadow:
+    0 1px 0 var(--d), 0 2px 0 var(--d), 0 3px 0 var(--d), 0 4px 0 var(--d),
+    0 5px 0 var(--dd), 0 6px 0 var(--dd), 0 7px 0 var(--dd), 0 8px 0 var(--dd),
+    0 9px 0 var(--dd), 0 10px 0 var(--dd), 0 16px 14px rgba(0, 0, 0, 0.55);
+  transform: translateY(-10px);
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+
+@media (min-width: 768px) {
+  .rc-cap {
+    width: 58px;
+    height: 58px;
+    font-size: 13px;
+  }
+}
+
+.rc-cap::before {
+  content: "";
+  position: absolute;
+  inset: 5px 6px 9px;
+  z-index: -1;
+  border-radius: 9px;
+  background: radial-gradient(120% 90% at 30% 15%, color-mix(in srgb, var(--c) 70%, #fff), var(--c) 55%, color-mix(in srgb, var(--c) 85%, #000));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.rc-cap:hover {
+  filter: brightness(1.08);
+}
+
+.rc-cap:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.rc-cap.is-on,
+.rc-cap:active {
+  transform: translateY(-2px);
+  box-shadow: 0 1px 0 var(--d), 0 2px 0 var(--dd), 0 4px 6px rgba(0, 0, 0, 0.5);
+}
+
+.rc-cap svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (min-width: 768px) {
+  .rc-cap svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+.rc-cap small {
+  position: absolute;
+  left: 7px;
+  top: 5px;
+  font-size: 10px;
+  opacity: 0.75;
+}
+
+.rc-cap em {
+  position: absolute;
+  bottom: 9px;
+  font-size: 8px;
+  font-style: normal;
+  letter-spacing: 0.02em;
+  opacity: 0.85;
+}
+
+.rc-cap svg,
+.rc-cap em,
+.rc-cap small {
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rc-pad {
+    animation: none;
+  }
+}

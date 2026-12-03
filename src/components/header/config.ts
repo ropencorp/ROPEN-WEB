@@ -16,6 +16,11 @@ const links: Link[] = [
     href: '/#casos',
     thumbnail: '/assets/nav-link-previews/casos.png'
   },
+  {
+    title: 'Stack',
+    href: '/#stack',
+    thumbnail: '/assets/nav-link-previews/stack.png'
+  },
   // {
   //   title: 'Testimonials',
   //   href: '/testimonials',
