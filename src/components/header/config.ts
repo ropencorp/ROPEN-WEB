@@ -1,4 +1,5 @@
 import { Link } from "@/types";
+import { hayCertificaciones } from "@/data/certificaciones";
 
 const links: Link[] = [
   {
@@ -20,6 +21,15 @@ const links: Link[] = [
     title: 'Stack',
     href: '/#stack',
     thumbnail: '/assets/nav-link-previews/stack.png'
+  },
+  // Solo si la sección se muestra (resumen de AppExchange o lista confirmada).
+  ...(hayCertificaciones()
+    ? [{ title: 'Certificaciones', href: '/#certificaciones', thumbnail: '/assets/nav-link-previews/certificaciones.png' }]
+    : []),
+  {
+    title: 'Cómo trabajamos',
+    href: '/#proceso',
+    thumbnail: '/assets/nav-link-previews/proceso.png'
   },
   // {
   //   title: 'Testimonials',

@@ -8,6 +8,8 @@ import ClientsCarousel from "@/components/ClientsCarousel";
 import SolutionsSection from "@/components/sections/solutions";
 import CasesSection from "@/components/sections/cases";
 import StackSection from "@/components/sections/stack";
+import CertificationsSection from "@/components/sections/certifications";
+import ProcessSection from "@/components/sections/process";
 
 function MainPage() {
   return (
@@ -19,6 +21,8 @@ function MainPage() {
           <SolutionsSection />
           <CasesSection />
           <StackSection />
+          <CertificationsSection />
+          <ProcessSection />
           <ContactSection />
         </main>
       </SmoothScroll>
