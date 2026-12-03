@@ -1,141 +1,75 @@
-import { cn } from "@/lib/utils";
-import Link from "next/link";
-import React from "react";
-import { Button } from "../ui/button";
-import { File, Github, Linkedin } from "lucide-react";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+"use client";
+
+import { useEffect, useState, type MouseEvent } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { usePreloader } from "../preloader";
-import { BlurIn, BoxReveal } from "../reveal-animations";
-import ScrollDownIcon from "../scroll-down-icon";
-import { SiWhatsapp, SiLinkedin } from "react-icons/si";
-import { config } from "@/data/config";
+import HubDiagram from "../hub-diagram/hub-diagram";
+import { useScrollToSection } from "@/hooks/use-scroll-to-section";
+
+const btn =
+  "inline-block rounded-lg px-5 py-3 text-[15px] font-semibold no-underline transition duration-200 hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+const btnPrimary = `${btn} bg-teal text-primary-foreground hover:shadow-[0_0_0_1px_hsl(var(--teal)),0_0_28px_hsl(var(--teal)/0.55)]`;
+const btnGhost = `${btn} border border-[#3d5b82] text-white hover:shadow-[0_0_0_1px_hsl(var(--teal)),0_0_28px_hsl(var(--teal)/0.55)]`;
 
 const HeroSection = () => {
   const { isLoading } = usePreloader();
+  const reduced = useReducedMotion();
+  const scrollTo = useScrollToSection();
+  // "Ver casos" solo aparece cuando existe la sección #casos (Fase 5).
+  const [hasCases, setHasCases] = useState(false);
+
+  useEffect(() => {
+    setHasCases(!!document.getElementById("casos"));
+  }, []);
+
+  const goTo = (id: string) => (e: MouseEvent<HTMLAnchorElement>) => {
+    if (scrollTo(id)) e.preventDefault();
+  };
+
+  // Entrada suave cuando termina el preloader; sin desplazamiento si se pide menos movimiento.
+  const enter = (delay: number) => ({
+    initial: reduced ? false : { opacity: 0, y: 18 },
+    animate: isLoading ? undefined : { opacity: 1, y: 0 },
+    transition: { duration: 0.6, delay, ease: "easeOut" },
+  });
 
   return (
-    <section id="hero" className={cn("relative w-full h-screen")}>
-      <div className="grid md:grid-cols-2">
-        <div
-          className={cn(
-            "h-[calc(100dvh-3rem)] md:h-[calc(100dvh-4rem)] z-[2]",
-            "col-span-1",
-            "flex flex-col justify-start md:justify-center items-center md:items-start",
-            "pt-28 sm:pt-0 sm:pb-32 md:p-24 lg:p-40 xl:p-48"
-          )}
+    <section
+      id="top"
+      className="px-[max(5vw,16px)] pb-[clamp(40px,6vw,88px)] pt-28 text-white"
+      style={{
+        background:
+          "radial-gradient(60% 50% at 70% 60%, rgba(63,184,175,.14), transparent 70%), radial-gradient(50% 50% at 20% 20%, rgba(91,138,184,.16), transparent 70%)",
+      }}
+    >
+      <div className="mx-auto max-w-[1240px]">
+        <motion.h1
+          {...enter(0)}
+          className="max-w-[17ch] bg-gradient-to-b from-white from-40% to-mist bg-clip-text text-[clamp(38px,5.4vw,68px)] leading-[1.05] text-transparent"
         >
-          {!isLoading && (
-            <>
-              <div className="">
-                <BlurIn delay={0.7}>
-                  <p
-                    className={cn(
-                      "md:self-start mt-4 font-thin text-md text-slate-500 dark:text-zinc-400 ml-3",
-                      "cursor-default sm:text-xl md:text-xl whitespace-nowrap bg-clip-text "
-                    )}
-                  >
-                    Bienvenid@ a
-                    <br className="md:hidden" />
-                  </p>
-                </BlurIn>
-                <BlurIn delay={1}>
-                  <Tooltip delayDuration={300}>
-                    <TooltipTrigger asChild>
-                      <h1
-                        className={cn(
-                          "font-thin text-6xl text-transparent text-slate-800 ml-1 text-left",
-                          "cursor-default text-edge-outline font-display sm:text-7xl md:text-9xl "
-                        )}
-                      >
-                        {config.author.split(" ")[0]}
-                        <br className="md:block hiidden" />
-                        {config.author.split(" ")[1]}
-                        {/* PLEASE hello??
+          Salesforce, IA y tu ERP trabajando como un solo sistema
+        </motion.h1>
 
-                        <br className="md:block hiidden" />
-                        UNMUTE ME 😢😢 */}
-                      </h1>
-                    </TooltipTrigger>
-                    <TooltipContent
-                      side="top"
-                      className="dark:bg-white dark:text-black"
-                    >
-                      Consultoría  dedicada y soporte Third-Party por profesionales especializados.
-                    </TooltipContent>
-                  </Tooltip>
-                </BlurIn>
-                {/* <div className="md:block hidden bg-gradient-to-r from-zinc-300/0 via-zinc-300/50 to-zinc-300/0 w-screen h-px animate-fade-right animate-glow" /> */}
-                <BlurIn delay={1.2}>
-                  <p
-                    className={cn(
-                      "md:self-start md:mt-4 font-thin text-md text-slate-500 dark:text-zinc-400 ml-3",
-                      "cursor-default sm:text-xl md:text-xl whitespace-nowrap bg-clip-text "
-                    )}
-                  >
-                    Salesforce Partner con atención boutique.
-                  </p>
-                </BlurIn>
-              </div>
-              <div className="mt-8 md:ml-2 flex flex-col gap-3">
-                <Link
-                  href={
-                    "https://appexchange.salesforce.com/appxConsultingListingDetail?listingId=83be521f-9a4b-45d0-aa37-96e9f54a6360&legacy=true"
-                  }
-                  target="_blank"
-                  className="flex-1"
-                >
-                  <BoxReveal delay={2} width="100%" >
-                    <Button className="flex items-center gap-2 w-full">
-                      <File size={24} />
-                      <p>AppExchange</p>
-                    </Button>
-                  </BoxReveal>
-                </Link>
-                <div className="md:self-start flex gap-3">
-                  <Tooltip delayDuration={300}>
-                    <TooltipTrigger asChild>
-                      <Link href={"#contact"}>
-                        <Button
-                          variant={"outline"}
-                          className="block w-full overflow-hidden"
-                        >
-                          Conectemos
-                        </Button>
-                      </Link>
-                    </TooltipTrigger>
-                    <TooltipContent side="bottom">
-                      <p>No te arrepentirás 🦾</p>
-                    </TooltipContent>
-                  </Tooltip>
-                  <Link
-                    href={config.social.whatsapp}
-                    target="_blank"
-                  >
-                    <Button variant={"outline"}>
-                      <SiWhatsapp size={24} />
-                    </Button>
-                  </Link>
-                  <Link
-                    href={config.social.linkedin}
-                    target="_blank"
-                  >
-                    <Button variant={"outline"}>
-                      <SiLinkedin size={24} />
-                    </Button>
-                  </Link>
-                </div>
-              </div>
-            </>
+        <motion.p {...enter(0.12)} className="mt-3.5 max-w-[60ch] text-[17px] text-[#b8c9de]">
+          Somos partner de Salesforce. Implementamos todas las nubes, sumamos agentes de IA con
+          Agentforce y Claude, y las conectamos con SAP, NetSuite, Odoo, Tango y Conexa para que los
+          datos fluyan sin carga manual.
+        </motion.p>
+
+        <motion.div {...enter(0.24)} className="mt-[26px] flex flex-wrap gap-3">
+          <a href="#contact" onClick={goTo("contact")} className={btnPrimary}>
+            Agendar un diagnóstico
+          </a>
+          {hasCases && (
+            <a href="#casos" onClick={goTo("casos")} className={btnGhost}>
+              Ver casos
+            </a>
           )}
-        </div>
-        <div className="grid col-span-1"></div>
-      </div>
-      <div className="absolute bottom-10 left-[50%] translate-x-[-50%]">
-        <ScrollDownIcon />
+        </motion.div>
+
+        <motion.div {...enter(0.36)}>
+          <HubDiagram />
+        </motion.div>
       </div>
     </section>
   );

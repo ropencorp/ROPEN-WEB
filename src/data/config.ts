@@ -1,3 +1,5 @@
+import { social } from "./social";
+
 const config = {
   title: "R O P E N C O R P",
   description: {
@@ -33,11 +35,11 @@ const config = {
   },
   social: {
     twitter: "https://x.com/ROPENCORP",
-    linkedin: "http://linkedin.com/company/ropencorp",
+    linkedin: social.linkedin,
     instagram: "https://www.instagram.com/ropencorp",
     facebook: "https://www.facebook.com/ropencorp",
     github: "https://github.com/ropencorp",
-    whatsapp: "https://wa.me/5492214548515",
+    whatsapp: social.whatsapp,
     telegram: "https://t.me/ropencorp",
   },
 };

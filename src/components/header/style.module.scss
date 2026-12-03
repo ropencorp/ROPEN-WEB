@@ -36,6 +36,16 @@
       left: 0;
     }
 
+    // Links que van en la fila (no anclados a la izquierda como el logo)
+    a.inline {
+      position: static;
+      color: #c9d8ea;
+
+      &:hover {
+        color: #fff;
+      }
+    }
+
     .shopContainer {
       display: flex;
       gap: 30px;

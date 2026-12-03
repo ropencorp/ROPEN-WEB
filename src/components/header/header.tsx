@@ -8,6 +8,8 @@ import Nav from "./nav";
 import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
 import { config } from "@/data/config";
+import { social } from "@/data/social";
+import { SiWhatsapp } from "react-icons/si";
 
 interface HeaderProps {
   loader?: boolean;
@@ -51,6 +53,19 @@ const Header = ({ loader }: HeaderProps) => {
           </Button>
         </Link>
 
+        <a
+          href={social.whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp"
+          className={cn(
+            styles.inline,
+            "mr-5 flex items-center gap-2 text-sm normal-case transition-colors"
+          )}
+        >
+          <SiWhatsapp size={16} aria-hidden="true" />
+          <span className="hidden sm:inline">WhatsApp</span>
+        </a>
         <Button
           variant={"ghost"}
           onClick={() => setIsActive(!isActive)}
