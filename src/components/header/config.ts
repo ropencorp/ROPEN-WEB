@@ -12,9 +12,9 @@ const links: Link[] = [
     thumbnail: '/assets/nav-link-previews/soluciones.png'
   },
   {
-    title: 'Projects',
-    href: '/#projects',
-    thumbnail: '/assets/nav-link-previews/projects.png'
+    title: 'Casos',
+    href: '/#casos',
+    thumbnail: '/assets/nav-link-previews/casos.png'
   },
   // {
   //   title: 'Testimonials',

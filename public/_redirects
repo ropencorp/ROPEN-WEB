@@ -1,0 +1,5 @@
+# Cloudflare Pages: redirecciones permanentes.
+# /projects era una página del template que se borró en la Fase 5; la reemplaza #soluciones.
+/projects   /#soluciones   301
+/projects/  /#soluciones   301
+/projects.html  /#soluciones   301

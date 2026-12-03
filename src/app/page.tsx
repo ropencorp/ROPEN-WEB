@@ -2,11 +2,11 @@
 
 import React from "react";
 import SmoothScroll from "@/components/smooth-scroll";
-import ProjectsSection from "@/components/sections/projects";
 import ContactSection from "@/components/sections/contact";
 import HeroSection from "@/components/sections/hero";
 import ClientsCarousel from "@/components/ClientsCarousel";
 import SolutionsSection from "@/components/sections/solutions";
+import CasesSection from "@/components/sections/cases";
 
 function MainPage() {
   return (
@@ -16,7 +16,7 @@ function MainPage() {
           <HeroSection />
           <ClientsCarousel />
           <SolutionsSection />
-          <ProjectsSection />
+          <CasesSection />
           <ContactSection />
         </main>
       </SmoothScroll>
