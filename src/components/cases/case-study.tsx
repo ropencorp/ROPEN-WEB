@@ -1,4 +1,5 @@
 import type { CaseStudy as CaseStudyData } from "@/data/casos";
+import { cn } from "@/lib/utils";
 import CountUp from "./count-up";
 import IntegrationTerminal from "./integration-terminal";
 import Testimonial from "./testimonial";
@@ -15,10 +16,17 @@ export default function CaseStudy({ caso }: { caso: CaseStudyData }) {
       >
         {caso.title}
       </h2>
-      <p className="mt-3.5 max-w-[60ch] text-[17px] text-[#b8c9de]">{caso.intro}</p>
+      <p className="mt-3.5 max-w-[60ch] text-[17px] text-[#b8c9de]">
+        {caso.intro}
+      </p>
 
-      <div className="mt-[34px] grid items-start gap-10 md:grid-cols-[1.1fr_1fr]">
-        <ol className="border-l-[3px] border-teal">
+      <div
+        className={cn(
+          "mt-[34px] grid items-start gap-10",
+          caso.stats.length > 0 && "md:grid-cols-[1.1fr_1fr]",
+        )}
+      >
+        <ol className="max-w-[70ch] border-l-[3px] border-teal">
           {caso.steps.map((step) => (
             <li key={step.title} className="relative pb-[18px] pl-5 last:pb-0">
               <span
@@ -31,19 +39,21 @@ export default function CaseStudy({ caso }: { caso: CaseStudyData }) {
           ))}
         </ol>
 
-        <ul className="grid grid-cols-2 gap-3.5">
-          {caso.stats.map((stat) => (
-            <li
-              key={stat.label}
-              className="rounded-[10px] bg-[rgba(14,26,46,.62)] p-[18px] backdrop-blur-[6px]"
-            >
-              <strong className="block font-heading text-[34px] font-bold leading-tight text-blue">
-                <CountUp value={stat.value} />
-              </strong>
-              <small className="text-sm text-[#9fb0c6]">{stat.label}</small>
-            </li>
-          ))}
-        </ul>
+        {caso.stats.length > 0 && (
+          <ul className="grid grid-cols-2 gap-3.5">
+            {caso.stats.map((stat) => (
+              <li
+                key={stat.label}
+                className="rounded-[10px] bg-[rgba(14,26,46,.62)] p-[18px] backdrop-blur-[6px]"
+              >
+                <strong className="block font-heading text-[34px] font-bold leading-tight text-blue">
+                  <CountUp value={stat.value} />
+                </strong>
+                <small className="text-sm text-[#9fb0c6]">{stat.label}</small>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
       {caso.terminal && <IntegrationTerminal terminal={caso.terminal} />}

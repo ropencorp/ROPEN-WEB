@@ -50,6 +50,7 @@ export type CaseStudy = {
   title: string;
   intro: string;
   steps: CaseStep[];
+  /** Solo cifras confirmadas por el cliente. Vacío = no se muestra el bloque. */
   stats: CaseStat[];
   terminal?: CaseTerminal;
   testimonial?: Testimonial;
@@ -83,29 +84,28 @@ export const casos: CaseStudy[] = [
         text: "Clientes, productos, precios, stock, saldos y deudas se actualizan solos desde Tango.",
       },
     ],
-    stats: [
-      { value: 11, label: "procesos de Tango integrados" },
-      { value: 12, label: "sincronizaciones programadas" },
-      { value: 5, label: "criterios de aprobación en un solo flujo" },
-      { value: 0, label: "recarga manual de pedidos en el ERP" },
-    ],
+    // Cifras sin publicar hasta confirmarlas con quien llevó el proyecto.
+    // Las del prototipo no cierran con el propio caso (ver docs/HALLAZGOS.md):
+    // 11 procesos de Tango integrados · 12 sincronizaciones programadas ·
+    // 5 criterios de aprobación en un solo flujo · 0 recarga manual de pedidos en el ERP.
+    stats: [],
     terminal: {
       title: "sirex · integración Salesforce ↔ Tango",
       summary:
         "Simulación de la integración: Salesforce sincroniza clientes, vendedores, artículos, precios, stock, saldos y deudas desde Tango; evalúa el riesgo de cada pedido y, si no hay riesgo, lo envía a Tango y recibe el número de pedido.",
       lines: [
-        { kind: "$", text: "sync --org SIREX_PROD --erp tango" },
-        { kind: "→", text: "Clientes GVA14 · proceso 2117", result: "OK" },
-        { kind: "→", text: "Vendedores GVA23 · proceso 952", result: "OK" },
-        { kind: "→", text: "Artículos STA11 · proceso 87", result: "OK" },
-        { kind: "→", text: "Precios GVA10 · proceso 10348", result: "OK" },
-        { kind: "→", text: "Stock por depósito · proceso 17668", result: "OK" },
-        { kind: "→", text: "Saldos de clientes · proceso 12205", result: "OK" },
-        { kind: "→", text: "Deudas vencidas · proceso 17953", result: "OK" },
+        { kind: "$", text: "sync --org produccion --erp tango" },
+        { kind: "→", text: "Clientes GVA14", result: "OK" },
+        { kind: "→", text: "Vendedores GVA23", result: "OK" },
+        { kind: "→", text: "Artículos STA11", result: "OK" },
+        { kind: "→", text: "Precios GVA10", result: "OK" },
+        { kind: "→", text: "Stock por depósito", result: "OK" },
+        { kind: "→", text: "Saldos de clientes", result: "OK" },
+        { kind: "→", text: "Deudas vencidas", result: "OK" },
         { kind: "$", text: "pedido nuevo · Opportunity" },
         { kind: "?", text: "Evaluando crédito, atraso, condición y deuda del médico" },
         { kind: "✓", text: "Sin riesgo: aprobación automática" },
-        { kind: "→", text: "POST pedido GVA21 · proceso 19845", result: "201" },
+        { kind: "→", text: "POST pedido GVA21", result: "201" },
         { kind: "✓", text: "Número de pedido devuelto a Salesforce" },
       ],
     },
