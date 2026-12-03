@@ -120,4 +120,4 @@ export function getCaso(id: string): CaseStudy | undefined {
 }
 
 /** Nota al pie de la sección. Vacía = no se muestra. */
-export const casosNote = "Próximamente, más casos: Porcelanosa, Alleata, Apolo y otros.";
+export const casosNote = "";

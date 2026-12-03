@@ -3,3 +3,7 @@
 /projects   /#soluciones   301
 /projects/  /#soluciones   301
 /projects.html  /#soluciones   301
+# /about era la página del template con datos de terceros; se borró. Sin página de equipo por ahora.
+/about   /   301
+/about/  /   301
+/about.html  /   301
