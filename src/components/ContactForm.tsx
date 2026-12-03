@@ -6,6 +6,7 @@ import { Input } from "./ui/ace-input";
 import { Textarea } from "./ui/ace-textarea";
 import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
+import { config } from "@/data/config";
 
 const ContactForm = () => {
   // Los estados para los campos se mantienen igual
@@ -24,7 +25,7 @@ const ContactForm = () => {
     const body = `Nombre: ${fullName}%0AEmail: ${email}%0A%0AMensaje:%0A${message}`;
 
     // Abrimos el cliente de correo del usuario
-    window.location.href = `mailto:tu-email@ropencorp.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${config.email}?subject=${subject}&body=${body}`;
 
     // Opcional: Limpiar el formulario después de hacer clic
     setFullName("");
