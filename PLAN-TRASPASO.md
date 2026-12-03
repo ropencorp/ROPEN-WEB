@@ -7,6 +7,39 @@ usando las convenciones del repo (Tailwind con tokens HSL, framer-motion, compon
 Rama de trabajo: `mejoras-web`. Nunca commitear ni mergear a `main`.
 Al terminar cada fase: probar con `npm run dev`, mostrar el resultado, hacer un commit y esperar confirmación antes de seguir.
 
+## Dónde retomamos (2026-12-03)
+
+**Estado.** Fases 0 a 7 hechas y en `origin/mejoras-web` (última: `cf12d56`, Fase 7). La Fase 8 tiene el plan propuesto y está frenada: no se construye hasta que estén contestadas las cinco preguntas de abajo.
+
+**Hotfix que mergea el usuario (nadie más toca `main`):**
+- `hotfix-about` (`3e6deeb`): baja /about con 301. Probado en https://hotfix-about.ropencorp.pages.dev
+- `hotfix-contacto` (`af280e1`): el formulario manda a `config.email` en vez de `tu-email@ropencorp.com` y se saca el link Newsletter que iba a google.com.ar. Probado en https://hotfix-contacto.ropencorp.pages.dev. El `mailto` roto está en el código desde el 2025-07-15 y, confirmado, en producción desde el 2026-02-17.
+
+**Espera del usuario.** Las cinco de la Fase 8:
+1. La copia por correo, que sale en todos los envíos: ¿a qué dirección va? El canal propuesto es Email Routing de Cloudflare, o Resend si las Pages Functions no lo soportan.
+2. ¿ROPENCORP tiene sandbox de Salesforce propio? Si no, las previews registran el envío y responden ok.
+3. Los campos: "Nombre y apellido" va al apellido del Lead, "Empresa" es opcional y "Me interesa" va a la descripción. ¿Se aprueba?
+4. "Te respondemos en un día hábil": ¿se queda o se reescribe?
+5. Cuentas y claves: el widget de Turnstile, las variables de Cloudflare (ID de organización, clave secreta de Turnstile, dirección de la copia) y la base KV.
+
+**Espera de Nahuel:**
+- Si alguien va a escribir el newsletter. Sin eso no se construye nada; si no hay nadie, sale de la v1.
+- Si la capacitación va siempre incluida. Mientras no conteste, el paso 3 queda en condicional.
+- La lista por certificación, con los cinco datos (ver `src/data/certificaciones.ts`).
+- Si se destaca el 3 de "personas certificadas". La alternativa es una línea (ver `docs/AGREGADOS.md`, Fase 7).
+- Las cifras y el testimonio de SIREX, y la autorización de SIREX para usar su nombre, logo y cifras.
+
+**Se puede avanzar sin esperar:**
+- Verificar si las Pages Functions pueden mandar correo con Email Routing. Es investigación, sin construir.
+- Armar el plan de la Fase 9 (blog y footer), aplicando la regla de fuente: el aviso de marcas y las redes.
+- Armar la lista de componentes huérfanos que dejaría el formulario viejo (grep de cada uno), para mostrarla antes de borrar.
+
+**Reglas nuevas de esta etapa:**
+- Previews nunca contra un CRM real. ITPuat es de Power Systems Mfg y no se usa jamás para el sitio.
+- La copia por correo sale en todos los envíos, no solo ante error.
+- El ID de organización no es secreto: quien lo tenga puede saltearse nuestra función. La protección es Turnstile y el límite de envíos.
+- Pruebas con un perfil de Chrome nuevo en cada corrida. Una falla intermitente se confirma repitiendo la prueba, no explicándola.
+
 ## Reglas
 - Los datos van en archivos de `src/data/` (nubes, stack, casos, certificaciones), no hardcodeados dentro de los componentes.
 - Respetar `prefers-reduced-motion` en todas las animaciones, como hace el prototipo.
@@ -53,8 +86,10 @@ Al terminar cada fase: probar con `npm run dev`, mostrar el resultado, hacer un 
 - "Cómo trabajamos" en 4 pasos.
 
 ## Fase 8: contacto y newsletter
-- Formulario de contacto conectado a Salesforce Web-to-Lead.
-- Newsletter conectado al destino que se defina.
+- Formulario de contacto conectado a Salesforce Web-to-Lead a través de una Pages Function (`functions/api/contacto.ts`): Turnstile, honeypot, límite por IP y copia por correo en todos los envíos.
+- Regla: las previews nunca escriben en un CRM real. Sin sandbox propio de ROPENCORP, registran el envío en el log y responden ok.
+- Si falla el envío, el usuario ve un error claro, conserva sus datos y tiene alternativas. Nunca se vacía un formulario que no salió.
+- Newsletter: solo si alguien se compromete a escribirlo (lo decide Nahuel). En ese caso, con consentimiento, baja y lugar de guardado resueltos desde el arranque.
 - Links reales de WhatsApp, LinkedIn, Instagram y AppExchange.
 
 ## Fase 9: blog y footer
