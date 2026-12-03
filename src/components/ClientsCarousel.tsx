@@ -11,14 +11,6 @@ import "swiper/css/autoplay";
 // Lista de logos de clientes (puedes mover esto a tu archivo de datos si prefieres)
 const clientLogos = [
   {
-    src: "/assets/clientes/otrologo.png", // Reemplaza con tus archivos de logo
-    alt: "Logo Cliente 1",
-  },
-  {
-    src: "/assets/clientes/pngegg.png",
-    alt: "Logo Cliente 2",
-  },
-  {
     src: "/assets/clientes/alleata.png",
     alt: "Logo Cliente 3",
   },
