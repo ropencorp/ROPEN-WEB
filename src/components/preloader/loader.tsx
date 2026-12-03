@@ -1,83 +1,66 @@
 "use client";
-import styles from "./style.module.scss";
-import { useEffect, useState } from "react";
+
 import { motion } from "framer-motion";
-import { opacity, slideUp } from "./anim";
 import { usePreloader } from ".";
 
-const steps = [
-  "10%",
-  "20%",
-  "30%",
-  "40%",
-  "50%",
-  "60%",
-  "70%",
-  "80%",
-  "90%",
-  "100%",
-];
-
-export default function Index() {
-  const { isLoading, loadingPercent } = usePreloader();
-  const [index, setIndex] = useState(0);
-  const [dimension, setDimension] = useState({ width: 0, height: 0 });
-
-  useEffect(() => {
-    setDimension({ width: window.innerWidth, height: window.innerHeight });
-  }, []);
-
-  useEffect(() => {
-    if (index == steps.length - 1) return;
-    setTimeout(
-      () => {
-        setIndex(index + 1);
-      },
-      index == 0 ? 1000 : 150
-    );
-  }, [index]);
-
-  const initialPath = `M0 0 L${dimension.width} 0 L${dimension.width} ${
-    dimension.height
-  } Q${dimension.width / 2} ${dimension.height + 300} 0 ${
-    dimension.height
-  }  L0 0`;
-  const targetPath = `M0 0 L${dimension.width} 0 L${dimension.width} ${
-    dimension.height
-  } Q${dimension.width / 2} ${dimension.height} 0 ${dimension.height}  L0 0`;
-
-  const curve = {
-    initial: {
-      d: initialPath,
-      transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1] },
-    },
-    exit: {
-      d: targetPath,
-      transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1], delay: 0.3 },
-    },
-  };
+/**
+ * Pantalla de carga del prototipo: el anillo, la R y la nube del logo
+ * se dibujan con trazos animados y abajo avanza una barra azul → teal.
+ */
+export default function Loader() {
+  const { loadingPercent } = usePreloader();
 
   return (
     <motion.div
-      variants={slideUp}
-      initial="initial"
-      exit="exit"
-      className={styles.introduction}
+      aria-hidden="true"
+      className="rc-boot fixed inset-0 z-[100] grid place-content-center justify-items-center gap-[18px] bg-space"
+      initial={{ opacity: 1 }}
+      exit={{ opacity: 0, transition: { duration: 0.6 } }}
     >
-      {dimension.width > 0 && (
-        <>
-          <motion.p variants={opacity} initial="initial" animate="enter">
-            {(loadingPercent - (loadingPercent % 5)).toFixed(0)} %
-          </motion.p>
-          <svg>
-            <motion.path
-              variants={curve}
-              initial="initial"
-              exit="exit"
-            ></motion.path>
-          </svg>
-        </>
-      )}
+      <svg viewBox="0 0 120 120" width={110} height={110}>
+        <circle
+          cx={60}
+          cy={60}
+          r={52}
+          fill="none"
+          stroke="hsl(var(--teal))"
+          strokeWidth={2}
+          strokeDasharray={327}
+          strokeDashoffset={327}
+          style={{ animation: "rc-draw 1.1s ease-out forwards" }}
+        />
+        <path
+          d="M44 88V32h18a14 14 0 0 1 0 28H44M60 60l18 28"
+          fill="none"
+          stroke="#fff"
+          strokeWidth={9}
+          strokeLinejoin="round"
+          strokeDasharray={200}
+          strokeDashoffset={200}
+          style={{ animation: "rc-draw 1s .2s ease-out forwards" }}
+        />
+        <path
+          d="M34 74a9 9 0 0 1 2-17 12 12 0 0 1 22-3 9 9 0 0 1 4 17z"
+          fill="hsl(var(--blue))"
+          style={{
+            opacity: 0,
+            transform: "translateX(-14px)",
+            animation: "rc-in .5s .8s ease-out forwards",
+          }}
+        />
+      </svg>
+      <b
+        className="font-display text-[22px] font-normal tracking-[0.32em] text-white"
+        style={{ opacity: 0, animation: "rc-in .5s .5s forwards" }}
+      >
+        ROPENCORP
+      </b>
+      <i className="block h-[2px] w-40 overflow-hidden bg-[#16263e]">
+        <span
+          className="block h-full bg-gradient-to-r from-blue to-teal transition-[width] duration-200"
+          style={{ width: `${loadingPercent}%` }}
+        />
+      </i>
     </motion.div>
   );
 }

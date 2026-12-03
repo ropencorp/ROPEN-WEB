@@ -4,6 +4,8 @@ const {
   default: flattenColorPalette,
 } = require("tailwindcss/lib/util/flattenColorPalette");
 
+const { fontFamily } = require("tailwindcss/defaultTheme");
+
 const config = {
   darkMode: ["class"],
   content: [
@@ -22,13 +24,24 @@ const config = {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ["var(--font-inter)", ...fontFamily.sans],
+        heading: ["var(--font-space-grotesk)", ...fontFamily.sans],
+        display: ["var(--font-archivo-black)", "var(--font-space-grotesk)", ...fontFamily.sans],
+      },
       colors: {
+        navy: "hsl(var(--navy) / <alpha-value>)",
+        // DEFAULT conserva las escalas blue-500, teal-400 de Tailwind
+        blue: { DEFAULT: "hsl(var(--blue) / <alpha-value>)" },
+        teal: { DEFAULT: "hsl(var(--teal) / <alpha-value>)" },
+        mist: "hsl(var(--mist) / <alpha-value>)",
+        space: "hsl(var(--space) / <alpha-value>)",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
-        brand: "var(--brand)",
+        brand: "hsl(var(--brand) / <alpha-value>)",
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",

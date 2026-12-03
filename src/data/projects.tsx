@@ -1,4 +1,3 @@
-import AceTernityLogo from "@/components/logos/aceternity";
 import SlideShow from "@/components/slide-show";
 import { Button } from "@/components/ui/button";
 import { TypographyH3, TypographyP } from "@/components/ui/typography";
@@ -136,12 +135,6 @@ const PROJECT_SKILLS = {
     bg: "black",
     fg: "white",
     icon: <SiShadcnui />,
-  },
-  aceternity: {
-    title: "Aceternity",
-    bg: "black",
-    fg: "white",
-    icon: <AceTernityLogo />,
   },
   tailwind: {
     title: "Tailwind",
@@ -909,7 +902,6 @@ const projects: Project[] = [
         PROJECT_SKILLS.ts,
         PROJECT_SKILLS.next,
         PROJECT_SKILLS.shadcn,
-        PROJECT_SKILLS.aceternity,
         PROJECT_SKILLS.framerMotion,
         PROJECT_SKILLS.tailwind,
         PROJECT_SKILLS.spline,
