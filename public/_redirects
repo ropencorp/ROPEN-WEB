@@ -1,0 +1,5 @@
+# Cloudflare Pages: redirecciones permanentes.
+# /about era la página del template con datos personales de terceros; se borró.
+/about   /   301
+/about/  /   301
+/about.html  /   301
